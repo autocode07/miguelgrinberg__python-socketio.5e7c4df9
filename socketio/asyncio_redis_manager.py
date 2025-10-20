@@ -50,19 +50,6 @@ class AsyncRedisManager(AsyncPubSubManager):  # pragma: no cover
     """
     name = 'aioredis'
 
-    def __init__(self, url='redis://localhost:6379/0', channel='socketio',
-                 write_only=False, logger=None):
-        if aioredis is None:
-            raise RuntimeError('Redis package is not installed '
-                               '(Run "pip install aioredis" in your '
-                               'virtualenv).')
-        (
-            self.host, self.port, self.password, self.db, self.ssl
-        ) = _parse_redis_url(url)
-        self.pub = None
-        self.sub = None
-        super().__init__(channel=channel, write_only=write_only, logger=logger)
-
     async def _publish(self, data):
         retry = True
         while True:
